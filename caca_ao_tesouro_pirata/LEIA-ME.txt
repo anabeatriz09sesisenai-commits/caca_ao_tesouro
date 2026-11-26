@@ -1,0 +1,40 @@
+CAÇA AO TESOURO PIRATA — INSTALAÇÃO
+
+REQUISITOS
+- XAMPP (Apache + MySQL) ou ambiente com PHP 8.0+ e MySQL.
+- Extensões PDO MySQL e mbstring habilitadas.
+
+INSTALAÇÃO
+1. Extraia a pasta caca_ao_tesouro_pirata dentro de htdocs (XAMPP).
+2. Abra o phpMyAdmin em http://localhost/phpmyadmin.
+3. Importe o arquivo banco.sql. Ele cria o banco caca_tesouro, as tabelas e as três ilhas.
+4. Confira config.php. No XAMPP padrão, root e senha vazia já estão configurados.
+5. Acesse http://localhost/caca_ao_tesouro_pirata/.
+
+CONTAS
+- Jogador: crie uma conta na página Criar conta ou use a conta de teste abaixo.
+  E-mail: jogador@cacaotesouro.local
+  Senha: Jogador@2026
+- Administrador: entre pelo link “Área do administrador” no rodapé/menu.
+  E-mail: admin@cacaotesouro.local
+  Senha inicial: Pirata@2026
+  Troque a senha inicial antes de usar o projeto em um ambiente público.
+
+O QUE ESTÁ IMPLEMENTADO
+- Cadastro e login de jogadores separados do login administrativo.
+- Conta de teste de jogador e conta de administrador criadas pelo banco.sql.
+- Senhas armazenadas com password_hash() e verificadas com password_verify().
+- Consultas preparadas (PDO), controle de sessão, token CSRF e saída protegida com htmlspecialchars().
+- Três ilhas com mapas 6x6, 8x8 e 10x10.
+- Pistas por distância Manhattan: fervendo (1), quente (2), morno (3 ou 4), frio (5+).
+- Armadilhas que retiram três escavações.
+- 300 pontos por tesouro e bônus de 50 por escavação restante quando todos os tesouros são encontrados.
+- Registro de cada partida encerrada uma única vez na tabela partidas.
+- Ranking dos 10 melhores jogadores e lista das cinco partidas mais recentes.
+- Administração para cadastrar, editar, ativar/desativar e excluir ilhas.
+
+OBSERVAÇÕES
+- O tabuleiro é guardado na sessão durante a partida; o resultado final é persistido no banco.
+- A pontuação é calculada no PHP, não recebida do formulário.
+- O projeto usa imagens fornecidas pela equipe, com o fundo claro removido para integrar ao layout.
+- Antes de publicar na internet, troque a senha inicial do administrador e configure credenciais fortes no banco.
